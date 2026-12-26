@@ -1,50 +1,67 @@
 # Use the latest 2.1 version of CircleCI pipeline process engine.
-# See: https://circleci.com/docs/2.0/configuration-reference
+# See: https://circleci.com/docs/configuration-reference/
 version: 2.1
 
 # Define a job to be invoked later in a workflow.
-# See: https://circleci.com/docs/2.0/configuration-reference/#jobs
+# See: https://circleci.com/docs/configuration-reference/#jobs
 jobs:
   build-and-test:
     docker:
-      - image: cimg/openjdk:21.0
-      - image: cimg/mariadb:11.2
+      - image: cimg/openjdk:25.0
+      - image: cimg/mariadb:11.8
         environment:
           MARIADB_DATABASE: crawler
           MARIADB_USER: crawler
-          MARIADB_PASSWORD: crawler_pw
+          MARIADB_PASSWORD: crawler_pass
     # Add steps to the job
-    # See: https://circleci.com/docs/2.0/configuration-reference/#steps
+    # See: https://circleci.com/docs/configuration-reference/#steps
     steps:
       # Checkout the code as the first step.
       - checkout
+      # Restore cached Maven dependencies.
+      - restore_cache:
+          keys:
+            - v1-dependencies-{{ checksum "pom.xml" }}
+            - v1-dependencies-
       # Use mvn clean and package as the standard maven build phase
       - run:
           name: Build
           command: mvn -B -DskipTests clean package
+      # Save Maven dependencies to cache.
+      - save_cache:
+          paths:
+            - ~/.m2/repository
+          key: v1-dependencies-{{ checksum "pom.xml" }}
+      # Install MariaDB CLI client.
+      - run:
+          name: Install MariaDB client
+          command: |
+            sudo apt-get update
+            sudo apt-get install -y mariadb-client
       # Wait for MariaDB to be ready.
       - run:
           name: Waiting DB setup
           command: |
-            for i in `seq 1 10`;
-            do
-              nc -z 127.0.0.1 3306 && echo Success && exit 0
+            for i in $(seq 1 30); do
+              if mariadb-admin ping -h 127.0.0.1 -u crawler -pcrawler_pass --silent; then
+                echo "Success"
+                exit 0
+              fi
               echo -n .
               sleep 1
             done
-            echo Failed waiting for MySQL && exit 1
-      # Installation of MySQL CLI. And import test data.
+            echo "Failed waiting for MariaDB"
+            exit 1
+      # Import test data.
       - run:
-          name: Import tast data
+          name: Import test data
           command: |
-            sudo apt update
-            sudo apt install mysql-client
-            mysql -h 127.0.0.1 -u crawler -pcrawler_pw crawler < src/config/schema.sql
-            mysql -h 127.0.0.1 -u crawler -pcrawler_pw crawler < src/config/testdata.sql
+            mariadb -h 127.0.0.1 -u crawler -pcrawler_pass crawler < src/config/schema.sql
+            mariadb -h 127.0.0.1 -u crawler -pcrawler_pass crawler < src/config/testdata.sql
       # Then run tests!
       - run:
           name: Test
-          command: mvn test
+          command: mvn -B test
       # Publish test results.
       - run:
           name: Collect test results
@@ -54,16 +71,16 @@ jobs:
           when: always
       - store_test_results:
           path: ~/junit
-      # Generate a site.
+      # Generate coverage report.
       - run:
           name: Site
-          command: mvn jacoco:report coveralls:report
+          command: mvn -B jacoco:report
       - store_artifacts:
           path: target/site
           destination: reports
 
 # Invoke jobs via workflows
-# See: https://circleci.com/docs/2.0/configuration-reference/#workflows
+# See: https://circleci.com/docs/configuration-reference/#workflows
 workflows:
   build-deploy:
     jobs:
