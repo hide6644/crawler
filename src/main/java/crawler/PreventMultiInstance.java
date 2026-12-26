@@ -8,7 +8,6 @@ import java.nio.channels.FileLock;
 import java.nio.channels.OverlappingFileLockException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 /**
  * ロックファイルを処理する.
@@ -40,7 +39,7 @@ public class PreventMultiInstance implements Closeable {
      *            ロックファイル名
      */
     public PreventMultiInstance(String lockfile) {
-        path = Paths.get(lockfile);
+        path = Path.of(lockfile);
         // ロックファイルを開く
         try {
             fos = new FileOutputStream(path.toFile());

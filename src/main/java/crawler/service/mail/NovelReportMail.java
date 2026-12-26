@@ -121,12 +121,12 @@ public class NovelReportMail {
      * @return Freemarkerの構成
      */
     private Configuration getConfiguration() {
-        var cfg = new Configuration(Configuration.VERSION_2_3_29);
+        var cfg = new Configuration(Configuration.VERSION_2_3_35);
         cfg.setClassForTemplateLoading(getClass(), "/META-INF/freemarker/");
         cfg.setDefaultEncoding("UTF-8");
         cfg.setTemplateExceptionHandler(TemplateExceptionHandler.RETHROW_HANDLER);
         cfg.setLogTemplateExceptions(false);
-        cfg.setObjectWrapper(new Java8ObjectWrapper(Configuration.VERSION_2_3_30));
+        cfg.setObjectWrapper(new Java8ObjectWrapper(Configuration.VERSION_2_3_35));
         return cfg;
     }
 }

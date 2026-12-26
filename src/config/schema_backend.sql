@@ -1,8 +1,10 @@
+create user if not exists 'crawler' identified by 'crawler_pass';
+
 create database crawler;
-grant all privileges on crawler.* to crawler identified by 'crawler_pass';
+grant all privileges on crawler.* to 'crawler';
 
 create database crawler_rpl;
-grant all privileges on crawler_rpl.* to crawler identified by 'crawler_pass';
+grant all privileges on crawler_rpl.* to 'crawler';
 
 drop table if exists novel_chapter_info cascade;
 drop table if exists novel_info cascade;
@@ -21,11 +23,11 @@ create table novel (
     deleted boolean default false,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 
 create table novel_history (
     id integer not null auto_increment,
@@ -36,11 +38,11 @@ create table novel_history (
     body mediumtext default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 alter table novel_history add index id_novel_id(id, novel_id);
 alter table novel_history add index novel_id(novel_id);
 
@@ -52,11 +54,11 @@ create table novel_chapter (
     body mediumtext default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 alter table novel_chapter add index id_novel_id(id, novel_id);
 alter table novel_chapter add index novel_id(novel_id);
 
@@ -67,11 +69,11 @@ create table novel_chapter_history (
     body mediumtext default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 alter table novel_chapter_history add index id_novel_chapter_id(id, novel_chapter_id);
 alter table novel_chapter_history add index novel_chapter_id(novel_chapter_id);
 
@@ -87,11 +89,11 @@ create table novel_info (
     check_enable boolean default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 alter table novel_info add index id_novel_id(id, novel_id);
 alter table novel_info add index novel_id(novel_id);
 alter table novel_info add index checked_date(checked_date);
@@ -105,10 +107,10 @@ create table novel_chapter_info (
     read_date datetime default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 alter table novel_chapter_info add index id_novel_chapter_id(id, novel_chapter_id);
 alter table novel_chapter_info add index novel_chapter_id(novel_chapter_id);
