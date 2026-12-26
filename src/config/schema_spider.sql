@@ -1,5 +1,7 @@
+create user if not exists 'crawler' identified by 'crawler_pass';
+
 create database crawler;
-grant all privileges on crawler.* to crawler identified by 'crawler_pass';
+grant all privileges on crawler.* to 'crawler';
 
 drop server crawler_backend1;
 drop server crawler_backend2;
@@ -74,11 +76,11 @@ create table novel (
     deleted boolean default false,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) default character set utf8 engine=spider comment='wrapper "mysql", table "novel"'
+) default character set utf8mb4 engine=spider comment='wrapper "mysql", table "novel"'
     partition by key (id)
 (
     partition pt1 comment = 'srv "crawler_backend1 crawler_backend2_rpl", mbk "2", mkd "2", link_status "1 1"',
@@ -94,11 +96,11 @@ create table novel_history (
     body mediumtext default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) default character set utf8 engine=spider comment='wrapper "mysql", table "novel_history"'
+) default character set utf8mb4 engine=spider comment='wrapper "mysql", table "novel_history"'
     partition by key (id)
 (
     partition pt1 comment = 'srv "crawler_backend1 crawler_backend2_rpl", mbk "2", mkd "2", link_status "1 1"',
@@ -113,11 +115,11 @@ create table novel_chapter (
     body mediumtext default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) default character set utf8 engine=spider comment='wrapper "mysql", table "novel_chapter"'
+) default character set utf8mb4 engine=spider comment='wrapper "mysql", table "novel_chapter"'
     partition by key (id)
 (
     partition pt1 comment = 'srv "crawler_backend1 crawler_backend2_rpl", mbk "2", mkd "2", link_status "1 1"',
@@ -131,11 +133,11 @@ create table novel_chapter_history (
     body mediumtext default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) default character set utf8 engine=spider comment='wrapper "mysql", table "novel_chapter_history"'
+) default character set utf8mb4 engine=spider comment='wrapper "mysql", table "novel_chapter_history"'
     partition by key (id)
 (
     partition pt1 comment = 'srv "crawler_backend1 crawler_backend2_rpl", mbk "2", mkd "2", link_status "1 1"',
@@ -154,11 +156,11 @@ create table novel_info (
     check_enable boolean default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) default character set utf8 engine=spider comment='wrapper "mysql", table "novel_info"'
+) default character set utf8mb4 engine=spider comment='wrapper "mysql", table "novel_info"'
     partition by key (id)
 (
     partition pt1 comment = 'srv "crawler_backend1 crawler_backend2_rpl", mbk "2", mkd "2", link_status "1 1"',
@@ -174,11 +176,11 @@ create table novel_chapter_info (
     read_date datetime default null,
     version integer default null,
     create_user varchar(16) default null,
-    create_date timestamp default '0000-00-00 00:00:00',
+    create_date timestamp null default null,
     update_user varchar(16) default null,
-    update_date timestamp default '0000-00-00 00:00:00',
+    update_date timestamp null default null,
     primary key (id)
-) default character set utf8 engine=spider comment='wrapper "mysql", table "novel_chapter_info"'
+) default character set utf8mb4 engine=spider comment='wrapper "mysql", table "novel_chapter_info"'
     partition by key (id)
 (
     partition pt1 comment = 'srv "crawler_backend1 crawler_backend2_rpl", mbk "2", mkd "2", link_status "1 1"',

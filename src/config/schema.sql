@@ -20,7 +20,7 @@ create table novel (
     update_date timestamp,
     primary key (id),
     unique (url)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 
 create table novel_history (
     id integer not null auto_increment,
@@ -36,7 +36,7 @@ create table novel_history (
     update_date timestamp,
     primary key (id),
     foreign key (novel_id) references novel (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 
 create table novel_chapter (
     id integer not null auto_increment,
@@ -52,7 +52,7 @@ create table novel_chapter (
     primary key (id),
     unique (url),
     foreign key (novel_id) references novel (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 
 create table novel_chapter_history (
     id integer not null auto_increment,
@@ -66,7 +66,7 @@ create table novel_chapter_history (
     update_date timestamp,
     primary key (id),
     foreign key (novel_chapter_id) references novel_chapter (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 
 create table novel_info (
     id integer not null auto_increment,
@@ -85,7 +85,7 @@ create table novel_info (
     update_date timestamp,
     primary key (id),
     foreign key (novel_id) references novel (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;
 
 create table novel_chapter_info (
     id integer not null auto_increment,
@@ -102,4 +102,4 @@ create table novel_chapter_info (
     primary key (id),
     index (unread),
     foreign key (novel_chapter_id) references novel_chapter (id)
-) engine = InnoDB default character set utf8;
+) engine = InnoDB default character set utf8mb4;

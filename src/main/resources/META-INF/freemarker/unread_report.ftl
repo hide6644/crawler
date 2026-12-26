@@ -1,4 +1,4 @@
-<#escape x as x?html>
+<#ftl output_format="HTML">
 <!DOCTYPE html>
 <html>
 <head>
@@ -23,4 +23,3 @@
 </dl>
 </body>
 </html>
-</#escape>

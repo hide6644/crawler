@@ -72,6 +72,13 @@
                 <version>3.11.0</version>
                 <executions>
                     <execution>
+                        <id>dependency-properties</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                    <execution>
                         <id>copy-dependencies</id>
                         <phase>package</phase>
                         <goals>
@@ -113,7 +120,7 @@
                 <version>3.7.0</version>
                 <configuration>
                     <reuseForks>false</reuseForks>
-                    <argLine>${argLine} -XX:+EnableDynamicAgentLoading -Dapp_home=${project.build.directory}</argLine>
+                    <argLine>${argLine} -javaagent:${net.bytebuddy:byte-buddy-agent:jar} -Dapp_home=${project.build.directory}</argLine>
                 </configuration>
             </plugin>
             <plugin>
@@ -512,8 +519,7 @@
     </dependencies>
 
     <properties>
-        <maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
 
         <jdbc.groupId>org.mariadb.jdbc</jdbc.groupId>
         <jdbc.artifactId>mariadb-java-client</jdbc.artifactId>
