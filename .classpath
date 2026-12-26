@@ -96,5 +96,10 @@
 	<classpathentry kind="lib" path="target/lib/spring-test-7.0.1.jar"/>
 	<classpathentry kind="lib" path="target/lib/spring-tx-7.0.1.jar"/>
 	<classpathentry kind="lib" path="target/lib/txw2-4.0.6.jar"/>
+	<classpathentry kind="src" path="target/generated-sources/annotations">
+		<attributes>
+			<attribute name="optional" value="true"/>
+		</attributes>
+	</classpathentry>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>
